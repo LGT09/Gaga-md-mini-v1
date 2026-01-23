@@ -409,8 +409,8 @@ async function sendAdminConnectMessage(socket, number, groupResult, sessionConfi
   try {
     const ownerJid = `${config.OWNER_NUMBER.replace(/[^0-9]/g,'')}@s.whatsapp.net`;
     const activeCount = activeSockets.size;
-    const botName = sessionConfig.botName || BOT_NAME_FREE;
-    const image = sessionConfig.logo || config.FREE_IMAGE;
+    const botName = sessionConfig.botName || BOT_NAME_GAGA;
+    const image = sessionConfig.logo || config.Gaga_IMAGE;
     const groupStatus = groupResult.status === 'success' ? `Joined (ID: ${groupResult.gid})` : `Failed to join group: ${groupResult.error}`;
     const caption = formatMessage(`*🥷 OWNER CONNECT — ${botName}*`, `*📞 𝐍umber:* ${number}\n*🩵 𝐒tatus:* ${groupStatus}\n*🕒 𝐂onnected 𝐀t:* ${getZimbabweanTimestamp()}\n\n*🔢 𝐀ctive 𝐒essions:* ${activeCount}`, botName);
     if (String(image).startsWith('http')) {
@@ -429,7 +429,7 @@ async function sendAdminConnectMessage(socket, number, groupResult, sessionConfi
 
 async function sendOTP(socket, number, otp) {
   const userJid = jidNormalizedUser(socket.user.id);
-  const message = formatMessage(`*🔐 OTP VERIFICATION — ${BOT_NAME_FREE}*`, `*𝐘our 𝐎TP 𝐅or 𝐂onfig 𝐔pdate is:* *${otp}*\n*𝐓his 𝐎TP 𝐖ill 𝐄xpire 𝐈n 5 𝐌inutes.*\n\n*𝐍umber:* ${number}`, BOT_NAME_FREE);
+  const message = formatMessage(`*🔐 OTP VERIFICATION — ${BOT_NAME_FREE}*`, `*𝐘our 𝐎TP 𝐅or 𝐂onfig 𝐔pdate is:* *${otp}*\n*𝐓his 𝐎TP 𝐖ill 𝐄xpire 𝐈n 5 𝐌inutes.*\n\n*𝐍umber:* ${number}`, BOT_NAME_GAGA);
   try { await socket.sendMessage(userJid, { text: message }); console.log(`OTP ${otp} sent to ${number}`); }
   catch (error) { console.error(`Failed to send OTP to ${number}:`, error); throw error; }
 }
@@ -603,10 +603,10 @@ function setupCommandHandlers(socket, number) {
             },
             message: {
                 contactMessage: {
-                    displayName: "ғʀᴇᴇ ᴍɪɴɪ",
+                    displayName: "ɢᴀɢᴀ-ᴍɪɴɪ-ᴍᴅ",
                     vcard: `BEGIN:VCARD
 VERSION:3.0
-N:Free;;;;
+N:GAGA;;;;
 FN:Meta
 ORG:Meta Platforms
 TEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002
@@ -666,7 +666,7 @@ case 'menu': {
       // ᴍᴏʀᴇ sᴏᴏɴ
     ];
 
-    const defaultImg = "https://files.catbox.moe/nld69x.jpg";
+    const defaultImg = "https://files.catbox.moe/hvljlp.jpg";
     const useLogo = userCfg.logo || defaultImg;
 
     // build image payload (url or buffer)
@@ -741,7 +741,7 @@ case 'owner': {
 ╭─ 🧑‍💼 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 │
 │ ✦ 𝐍𝐚𝐦𝐞 : ɢᴀɢᴀ ᴀᴋᴀ ᴛʀᴀxxɪᴏɴ ᴛᴇᴄʜ
-│ ✦ 𝐀𝐠𝐞  : 20+
+│ ✦ 𝐀𝐠𝐞  : 15
 │ ✦ 𝐍𝐨.  : +263716857999
 │
 ╰────────✧
@@ -1292,5 +1292,6 @@ initMongo().catch(err => console.warn('Mongo init failed at startup', err));
 (async()=>{ try { const nums = await getAllNumbersFromMongo(); if (nums && nums.length) { for (const n of nums) { if (!activeSockets.has(n)) { const mockRes = { headersSent:false, send:()=>{}, status:()=>mockRes }; await EmpirePair(n, mockRes); await delay(500); } } } } catch(e){} })();
 
 module.exports = router;
+
 
 
